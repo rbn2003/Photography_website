@@ -270,3 +270,166 @@ footer {
   }
 }
 
+/* ---------- Featured Collection 2026 ---------- */
+
+.featured-2026 {
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.collection-label {
+  color: #d9a95b;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  margin-bottom: 16px;
+}
+
+.featured-2026 h2 {
+  text-transform: none;
+  letter-spacing: 0.05em;
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 15px;
+}
+
+.collection-subtitle {
+  font-style: italic;
+  opacity: 0.8;
+  margin-bottom: 35px;
+}
+
+.collection-cover {
+  display: block;
+  max-width: 400px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.collection-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s ease;
+}
+
+.collection-cover:hover img {
+  transform: scale(1.03);
+}
+
+.collection-link {
+  display: inline-block;
+  margin-top: 25px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border-bottom: 1px solid #d9a95b;
+  padding-bottom: 5px;
+}
+
+/* ---------- 2026 Gallery ---------- */
+
+.annual-gallery {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 24px 80px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 60px 30px;
+}
+
+.annual-frame {
+  margin: 0;
+}
+
+.annual-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.annual-frame figcaption {
+  text-align: left;
+  padding-top: 15px;
+}
+
+.frame-number {
+  color: #d9a95b;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+.annual-frame h3 {
+  font-size: 1.5rem;
+  font-weight: normal;
+  margin: 5px 0;
+}
+
+.frame-date {
+  font-size: 0.85rem;
+  opacity: 0.65;
+}
+
+.frame-description {
+  font-style: italic;
+  font-size: 1rem;
+  margin-top: 8px;
+}
+
+/* ---------- Full-screen Viewer ---------- */
+
+.photo-viewer {
+  border: none;
+  background: #080c10;
+  color: #e8e2d9;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 20px;
+}
+
+.photo-viewer::backdrop {
+  background: #080c10;
+}
+
+.photo-viewer[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-viewer img {
+  max-width: 85vw;
+  max-height: 80dvh;
+  object-fit: contain;
+}
+
+.viewer-controls {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 15px;
+}
+
+.photo-viewer button {
+  background: transparent;
+  border: none;
+  color: #e8e2d9;
+  font-size: 1.8rem;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.viewer-close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+}
+
+@media (max-width: 600px) {
+  .annual-gallery {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}

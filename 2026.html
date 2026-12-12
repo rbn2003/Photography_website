@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Favorite Frames of 2026 | nibaRPoudel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <section class="annual-intro">
+
+    <a href="index.html">← Back to Home</a>
+
+    <p class="collection-label" style="margin-top: 40px;">
+      THE ANNUAL COLLECTION
+    </p>
+
+    <h1>Favorite Frames of 2026</h1>
+
+    <p class="collection-subtitle">
+      Ten places. Ten perspectives.
+      One year through my lens.
+    </p>
+
+    <p>
+      A collection of places I explored, moments I paused
+      for, and landscapes I wanted to remember.
+      Photography meets watercolor with the help of SCRL app, reimagining the
+      world as I saw it in 2026.
+    </p>
+
+  </section>
+
+  <main class="annual-gallery" id="annual-gallery">
+  </main>
+
+  <dialog class="photo-viewer" id="photo-viewer">
+
+    <button class="viewer-close"
+            aria-label="Close photograph"
+            onclick="closeViewer()">×</button>
+
+    <img id="viewer-image" src="" alt="">
+
+    <div class="viewer-controls">
+
+      <button aria-label="Previous photograph"
+              onclick="changePhoto(-1)">←</button>
+
+      <span id="viewer-caption"></span>
+
+      <button aria-label="Next photograph"
+              onclick="changePhoto(1)">→</button>
+
+    </div>
+
+  </dialog>
+
+  <section>
+    <p class="collection-label">END OF COLLECTION</p>
+    <h2>Until the next frame.</h2>
+    <a href="index.html">← Explore More Photography</a>
+  </section>
+
+  <footer>
+    <p>© nibaRPoudel Photography · 2026</p>
+  </footer>
+
+  <script>
+
+    const photos = [
+      {
+        file: "MoriPoint.jpg",
+        title: "Mori Point",
+        location: "Pacifica, California",
+        date: "January, 2026",
+        time: "Afternoon",
+        description: "Where the Pacific meets the cliffs."
+      },
+      {
+        file: "BerkeleyMarina.jpg",
+        title: "Berkeley Marina",
+        location: "Berkeley, California",
+        date: "June, 2026",
+        time: "Evening",
+        description: "A quiet passage into the blue."
+      },
+      {
+        file: "AlbanyHills.jpg",
+        title: "Albany Hills",
+        location: "Albany, California",
+        date: "July, 2026",
+        time: "Late Afternoon",
+        description: "Somewhere between the fog and the trees."
+      },
+      {
+        file: "LakeAnza.jpg",
+        title: "Lake Anza",
+        location: "Berkeley, California",
+        date: "February, 2026",
+        time: "Early Evening",
+        description: "Taking the slower path."
+      },
+      {
+        file: "MuirWoods.jpg",
+        title: "Muir Woods",
+        location: "Mill Valley, California",
+        date: "March, 2026",
+        time: "Morning",
+        description: "Beneath the ancient giants on a very foggy day."
+      },
+      {
+        file: "MuirBeachTrail.jpg",
+        title: "Muir Beach Trail",
+        location: "Muir Beach, alifornia",
+        date: "February, 2026",
+        time: "Morning",
+        description: "A window into the Pacific."
+      },, 
+      {
+        file: "BatteryMendell.jpg",
+        title: "Battery Mendell",
+        location: "Mendell Road, NW, California",
+        date: "April, 2026",
+        time: "Afternoon",
+        description: "Traces of another time."
+      },
+      {
+        file: "Sausalito.jpg",
+        title: "Sausalito",
+        location: "Sausalito, California",
+        date: "April, 2026",
+        time: "Early Afternoon",
+        description: "A hillside by the bay."
+      },
+      {
+        file: "MtShasta.jpg",
+        title: "Mt. Shasta",
+        location: "California",
+        date: "September, 2026",
+        time: "Morning",
+        description: "Where the mountains catch the light."
+      },
+      {
+        file: "WhittakerCreek.jpg",
+        title: "Whittaker Creek",
+        location: "Walton, Oregon",
+        date: "November, 2026",
+        time: "Afternoon",
+        description: "The quiet colors of Oregon."
+      }
+    ];
+
+    const gallery = document.getElementById("annual-gallery");
+    const viewer = document.getElementById("photo-viewer");
+
+    let currentPhoto = 0;
+
+    photos.forEach((photo, index) => {
+
+      const metadata = [
+        photo.location,
+        photo.date,
+        photo.time
+      ].filter(Boolean).join(" · ");
+
+      gallery.innerHTML += `
+        <figure class="annual-frame">
+
+          <img src="photos/2026/${photo.file}"
+               alt="${photo.title}"
+               loading="lazy"
+               tabindex="0"
+               role="button"
+               onclick="openViewer(${index})"
+               onkeydown="if(event.key === 'Enter' ||
+               event.key === ' ') {
+                 event.preventDefault();
+                 openViewer(${index});
+               }">
+
+          <figcaption>
+
+            <span class="frame-number">
+              FRAME ${String(index + 1).padStart(2, "0")}
+              / 10
+            </span>
+
+            <h3>${photo.title}</h3>
+
+            <div class="frame-date">
+              ${metadata}
+            </div>
+
+            <div class="frame-description">
+              ${photo.description}
+            </div>
+
+          </figcaption>
+
+        </figure>
+      `;
+    });
+
+    function openViewer(index) {
+      currentPhoto = index;
+      updateViewer();
+      viewer.showModal();
+      document.body.style.overflow = "hidden";
+    }
+
+    function updateViewer() {
+
+      const photo = photos[currentPhoto];
+      const image = document.getElementById("viewer-image");
+
+      image.src = "photos/2026/" + photo.file;
+      image.alt = photo.title;
+
+      document.getElementById("viewer-caption").textContent =
+        `${currentPhoto + 1} / ${photos.length} — ${photo.title}`;
+    }
+
+    function changePhoto(direction) {
+      currentPhoto =
+        (currentPhoto + direction + photos.length)
+        % photos.length;
+
+      updateViewer();
+    }
+
+    function closeViewer() {
+      viewer.close();
+    }
+
+    viewer.addEventListener("close", () => {
+      document.body.style.overflow = "";
+    });
+
+    document.addEventListener("keydown", (event) => {
+
+      if (!viewer.open) return;
+
+      if (event.key === "ArrowRight") changePhoto(1);
+      if (event.key === "ArrowLeft") changePhoto(-1);
+
+    });
+
+  </script>
+
+</body>
+</html>
