@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>An American Autumn | nibaRPoudel Photography</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <section class="annual-intro">
+
+    <a href="index.html">← Back to Home</a>
+
+    <p class="collection-label" style="margin-top: 40px;">
+      EUGENE, OREGON · FALL 2026
+    </p>
+
+    <h1>An American Autumn</h1>
+
+    <p class="collection-subtitle">
+      A season of golden streets and quiet corners.
+    </p>
+
+    <p>
+      A visual journal of autumn in the Pacific Northwest.
+      From quiet neighborhood streets and fading evening
+      light to moss-covered forests, a collection of ordinary
+      moments from my first Fall season in Oregon.
+    </p>
+
+  </section>
+
+  <main class="annual-gallery" id="annual-gallery">
+  </main>
+
+  <dialog class="photo-viewer" id="photo-viewer">
+
+    <button class="viewer-close"
+            aria-label="Close photograph"
+            onclick="closeViewer()">×</button>
+
+    <img id="viewer-image" alt="">
+
+    <div class="viewer-controls">
+
+      <button aria-label="Previous photograph"
+              onclick="changePhoto(-1)">←</button>
+
+      <span id="viewer-caption"></span>
+
+      <button aria-label="Next photograph"
+              onclick="changePhoto(1)">→</button>
+
+    </div>
+
+  </dialog>
+
+  <section>
+
+    <h2>Until the next season.</h2>
+
+    <a href="index.html">← Explore More Photography</a>
+
+  </section>
+
+  <footer>
+    <p>© nibaRPoudel Photography · 2026</p>
+  </footer>
+
+  <script>
+
+    const photos = [
+      {
+        file: "American_Autumn1.png",
+        title: "When the Streetlights Come On",
+        location: "Eugene, Oregon",
+        date: "Fall 2026",
+        time: "Evening",
+        description: "The warmth of an ordinary evening."
+      },
+      {
+        file: "American_Autumn2.png",
+        title: "Streets of Crimson",
+        location: "Eugene, Oregon",
+        date: "Fall 2026",
+        time: "Evening",
+        description: "Familiar streets dressed in autumn colors."
+      },
+      {
+        file: "American_Autumn3.png",
+        title: "Between Earth and Sky",
+        location: "Eugene, Oregon",
+        date: "Fall 2026",
+        time: "Evening",
+        description: "The moon, bare branches, and traces of a departing season."
+      },
+      {
+        file: "American_Autumn4.png",
+        title: "Somewhere in Suburbia",
+        location: "Eugene, Oregon",
+        date: "Fall 2026",
+        time: "Evening",
+        description: "An ordinary scene with an extraordinary sense of nostalgia."
+      },
+      {
+        file: "American_Autumn5.png",
+        title: "Autumn Moon",
+        location: "Eugene, Oregon",
+        date: "Fall 2026",
+        time: "Evening",
+        description: "A quiet moon above the changing neighborhood."
+      },
+      {
+        file: "American_Autumn6.png",
+        title: "Somewhere far away from the Abbey Road",
+        location: "Eugene, Oregon",
+        date: "Fall 2026",
+        time: "Evening",
+        description: "This picture reminds of the Abbey Road album cover by The Beatles."
+      },
+      {
+        file: "American_Autumn7.jpeg",
+        title: "Where the Water Wanders",
+        location: "Oregon",
+        date: "Fall 2026",
+        time: "Afternoon",
+        description: "Beneath the moss-covered branches of Oregon."
+      },
+      {
+        file: "American_Autumn8.png",
+        title: "A Place to Pause",
+        location: "Oregon",
+        date: "Fall 2026",
+        time: "Afternoon",
+        description: "A quiet shelter tucked away from the world."
+      },
+      {
+        file: "American_Autumn9.jpeg",
+        title: "Beneath the Oregon Sky",
+        location: "Eugene, Oregon",
+        date: "Fall 2026",
+        time: "Afternoon",
+        description: "Autumn colors against the approaching clouds."
+      },
+      {
+        file: "American_Autumn10.jpeg",
+        title: "Letters from Autumn",
+        location: "Eugene, Oregon",
+        date: "Fall 2026",
+        time: "Afternoon",
+        description: "Everyday life beneath a canopy of gold and crimson. Picture taken on my way back from class."
+      }
+    ];
+
+    const gallery = document.getElementById("annual-gallery");
+    const viewer = document.getElementById("photo-viewer");
+
+    let currentPhoto = 0;
+
+    photos.forEach((photo, index) => {
+
+      const metadata = [
+        photo.location,
+        photo.date,
+        photo.time
+      ].filter(Boolean).join(" · ");
+
+      gallery.innerHTML += `
+        <figure class="annual-frame">
+
+          <img src="photos/autumn2026/${photo.file}"
+               alt="${photo.title}"
+               loading="lazy"
+               tabindex="0"
+               role="button"
+               onclick="openViewer(${index})"
+               onkeydown="if(event.key === 'Enter' ||
+               event.key === ' ') {
+                 event.preventDefault();
+                 openViewer(${index});
+               }">
+
+          <figcaption>
+
+            <span class="frame-number">
+              FRAME ${String(index + 1).padStart(2, "0")}
+              / ${photos.length}
+            </span>
+
+            <h3>${photo.title}</h3>
+
+            <div class="frame-date">
+              ${metadata}
+            </div>
+
+            <div class="frame-description">
+              ${photo.description}
+            </div>
+
+          </figcaption>
+
+        </figure>
+      `;
+    });
+
+    function openViewer(index) {
+      currentPhoto = index;
+      updateViewer();
+      viewer.showModal();
+      document.body.style.overflow = "hidden";
+    }
+
+    function updateViewer() {
+
+      const photo = photos[currentPhoto];
+      const image = document.getElementById("viewer-image");
+
+      image.src = "photos/autumn2026/" + photo.file;
+      image.alt = photo.title;
+
+      document.getElementById("viewer-caption").textContent =
+        `${currentPhoto + 1} / ${photos.length} — ${photo.title}`;
+    }
+
+    function changePhoto(direction) {
+
+      currentPhoto =
+        (currentPhoto + direction + photos.length)
+        % photos.length;
+
+      updateViewer();
+    }
+
+    function closeViewer() {
+      viewer.close();
+    }
+
+    viewer.addEventListener("close", () => {
+      document.body.style.overflow = "";
+    });
+
+    document.addEventListener("keydown", (event) => {
+
+      if (!viewer.open) return;
+
+      if (event.key === "ArrowRight") changePhoto(1);
+      if (event.key === "ArrowLeft") changePhoto(-1);
+
+    });
+
+  </script>
+
+</body>
+</html>
