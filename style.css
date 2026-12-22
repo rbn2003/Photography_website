@@ -507,3 +507,159 @@ footer {
   }
 
 }
+
+
+/* ---------- Cinematic Hero Demo ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #101b20;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.45)
+    ),
+    url("photos/hero.jpg") center / cover no-repeat;
+
+  animation: cinematicZoom 25s ease-in-out infinite alternate;
+}
+
+/* Navigation */
+
+.hero-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px 6%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-nav a {
+  color: #f5efe2;
+  text-decoration: none;
+}
+
+.brand {
+  font-size: 1.4rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+/* Typography */
+
+.hero .hero-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  animation: reveal 1.5s ease both;
+}
+
+.hero .hero-content h1 {
+  font-size: clamp(3rem, 9vw, 8rem);
+  font-weight: normal;
+  text-transform: none;
+  letter-spacing: -0.03em;
+  color: #f5efe2;
+  animation: reveal 1.8s ease 0.4s both;
+}
+
+.hero .hero-tagline {
+  font-size: 1.5rem;
+  font-style: italic;
+  animation: reveal 1.8s ease 0.9s both;
+}
+
+/* Scroll indicator */
+
+.hero-scroll {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  color: #f5efe2;
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+
+  animation: fadeIn 2s ease 1.5s both;
+}
+
+.hero-scroll span {
+  display: block;
+  font-size: 1.6rem;
+  animation: floatArrow 2s ease-in-out infinite;
+}
+
+/* Animations */
+
+@keyframes cinematicZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes floatArrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (max-width: 600px) {
+  .hero-nav {
+    padding: 20px;
+  }
+
+  .nav-links {
+    gap: 14px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero-content *,
+  .hero-scroll,
+  .hero-scroll span {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
