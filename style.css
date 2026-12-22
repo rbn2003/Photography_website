@@ -620,3 +620,457 @@ html {
     scroll-behavior: auto;
   }
 }
+
+
+/* ==========================================
+   BEFORE THE LIGHT LEAVES
+   ========================================== */
+
+.sunset-page {
+  color: #eee4d8;
+  background: linear-gradient(
+    180deg,
+    #30271f 0%,
+    #292125 30%,
+    #201d26 65%,
+    #101620 100%
+  );
+  background-attachment: scroll;
+}
+
+/* ---------- Introduction ---------- */
+
+.sunset-intro {
+  min-height: 85vh;
+  padding: 60px 24px 100px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+}
+
+.sunset-back {
+  margin-bottom: 70px;
+  font-size: 0.9rem;
+  color: #e0b58b;
+  text-decoration: none;
+}
+
+.sunset-label {
+  color: #d7a779;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  animation: sunsetFade 1.5s ease both;
+}
+
+.sunset-intro h1 {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: normal;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  max-width: 1000px;
+  margin: 20px 0;
+
+  animation: sunsetFade 1.8s ease 0.3s both;
+}
+
+.sunset-subtitle {
+  font-style: italic;
+  color: #d4b6a1;
+  font-size: 1.3rem;
+
+  animation: sunsetFade 1.8s ease 0.6s both;
+}
+
+.sunset-introduction {
+  max-width: 580px;
+  line-height: 1.9;
+  font-size: 1.1rem;
+  color: #ddd0c4;
+  margin: 24px auto;
+
+  animation: sunsetFade 1.8s ease 0.9s both;
+}
+
+.sunset-scroll {
+  margin-top: 35px;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+
+  animation: sunsetFade 2s ease 1.2s both;
+}
+
+
+/* ---------- Photographic Essay ---------- */
+
+.sunset-gallery {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 6% 100px;
+}
+
+.sunset-frame {
+  margin: 0 auto 120px;
+  text-align: center;
+}
+
+.sunset-frame.landscape {
+  max-width: 1100px;
+}
+
+.sunset-frame.portrait {
+  max-width: 580px;
+}
+
+.sunset-image-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.sunset-image-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  transition: transform 0.8s ease;
+}
+
+.sunset-image-button:hover img {
+  transform: scale(1.025);
+}
+
+.sunset-image-button:focus-visible,
+.sunset-viewer button:focus-visible {
+  outline: 2px solid #e0b58b;
+  outline-offset: 5px;
+}
+
+.sunset-frame figcaption {
+  padding: 28px 10px;
+}
+
+.sunset-frame h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: normal;
+  letter-spacing: 0.025em;
+  text-transform: none;
+  margin: 0 0 12px;
+}
+
+.sunset-frame figcaption p {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #d2c1b4;
+  line-height: 1.8;
+}
+
+
+/* ---------- Scroll Animations ---------- */
+
+.sunset-frame.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+
+  transition:
+    opacity 1.3s ease,
+    transform 1.3s ease;
+}
+
+.sunset-frame.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes sunsetFade {
+
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* ---------- Full-Screen Viewer ---------- */
+
+.sunset-viewer {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+
+  margin: 0;
+  padding: 18px;
+  border: none;
+
+  background: #08090c;
+  color: #eee4d8;
+}
+
+.sunset-viewer::backdrop {
+  background: #08090c;
+}
+
+.sunset-viewer[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.sunset-viewer img {
+  display: block;
+  max-width: 90vw;
+  max-height: 75dvh;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.sunset-viewer-controls {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  text-align: center;
+}
+
+.sunset-viewer button {
+  background: transparent;
+  border: none;
+  padding: 10px;
+  color: #eee4d8;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.sunset-close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+}
+
+#sunset-viewer-caption {
+  font-size: 1rem;
+  font-style: italic;
+}
+
+
+/* ---------- Closing Statement ---------- */
+
+.sunset-ending {
+  padding: 80px 24px 120px;
+  text-align: center;
+}
+
+.sunset-ending p {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-style: italic;
+  max-width: 600px;
+}
+
+.sunset-ending span {
+  display: block;
+  margin: 20px 0 50px;
+  color: #bda89a;
+}
+
+.sunset-ending a {
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+
+/* ---------- Mobile Responsive ---------- */
+
+@media (max-width: 650px) {
+
+  .sunset-intro {
+    min-height: 80vh;
+    padding: 40px 20px 70px;
+  }
+
+  .sunset-back {
+    margin-bottom: 45px;
+  }
+
+  .sunset-gallery {
+    padding: 20px 15px 60px;
+  }
+
+  .sunset-frame {
+    margin-bottom: 65px;
+  }
+
+  .sunset-frame figcaption p {
+    font-size: 1rem;
+  }
+
+  .sunset-viewer-controls {
+    gap: 15px;
+  }
+
+}
+
+
+/* ---------- Accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sunset-intro *,
+  .sunset-frame,
+  .sunset-image-button img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+}
+
+
+/* ---------- Selected Works Layout ---------- */
+
+.collection-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1250px;
+  gap: 32px;
+}
+
+.collection-card h3 {
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+}
+
+.collection-card .collection-subtitle {
+  flex: 1;
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .collection-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: 400px;
+    width: 100%;
+    justify-self: center;
+  }
+
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+
+  .collection-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+}
+
+/* ---------- Sunset Layout Corrections ---------- */
+
+.sunset-page {
+  margin: 0;
+  min-height: 100vh;
+  background-repeat: no-repeat;
+}
+
+.sunset-page .sunset-intro {
+  min-height: 75vh;
+  width: 100%;
+  text-align: center;
+  background: transparent;
+}
+
+.sunset-page .sunset-intro h1 {
+  text-transform: none;
+  letter-spacing: -0.035em;
+}
+
+.sunset-page .sunset-scroll {
+  display: block;
+  width: fit-content;
+  margin: 30px auto 0;
+  text-align: center;
+}
+
+.sunset-page .sunset-gallery {
+  display: block;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.sunset-page .sunset-frame {
+  display: block;
+  opacity: 1;
+  transform: none;
+  margin-bottom: 90px;
+}
+
+.sunset-page .sunset-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.sunset-page .sunset-ending {
+  text-align: center;
+}
+
+.sunset-page .sunset-ending h2 {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-style: italic;
+}
+
+/* ---------- Featured Cover Alignment ---------- */
+
+.collection-card .collection-cover {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  max-width: 400px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.collection-card .collection-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+}
+
+.collection-card .collection-subtitle {
+  min-height: 65px;
+}
+
+.collection-card .collection-link {
+  margin-top: 25px;
+}
+
