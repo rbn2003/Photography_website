@@ -105,33 +105,6 @@ img {
 }
 
 
-/* ---------- Sections ---------- */
-section {
-  padding: 80px 20px;
-  text-align: center;
-}
-
-
-/* ---------- Album page gallery ---------- */
-.album-page {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-  margin-top: 40px;
-}
-
-.gallery img {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  display: block;
-}
-
 /* ---------- Social icons ---------- */
 .social-links {
   display: flex;
@@ -181,51 +154,6 @@ footer {
   }
 }
 
-
-/* ---------- About page photos ---------- */
-.about-gallery {
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.about-photo-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.about-photo-grid img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  display: block;
-  border-radius: 4px;
-  transition: transform 0.4s ease;
-}
-
-.about-photo-grid img:hover {
-  transform: scale(1.02);
-}
-
-.about-photo-grid img:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-  width: 60%;
-  justify-self: center;
-  aspect-ratio: 16 / 9;
-}
-
-@media (max-width: 500px) {
-  .about-photo-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-photo-grid img:last-child:nth-child(odd) {
-    grid-column: auto;
-    width: 100%;
-  }
-}
 
 /* ---------- Featured Collection 2026 ---------- */
 
@@ -1074,3 +1002,1034 @@ html {
   margin-top: 25px;
 }
 
+
+/* Navigation Logo */
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+}
+
+.brand-logo img {
+  display: block;
+  width: 180px;
+  height: auto;
+  transition: opacity 0.3s ease,
+              transform 0.3s ease;
+}
+
+.brand-logo:hover img {
+  opacity: 0.85;
+  transform: scale(1.04);
+}
+
+@media (max-width: 600px) {
+  .brand-logo img {
+    width: 115px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo img {
+    transition: none;
+  }
+
+  .brand-logo:hover img {
+    transform: none;
+  }
+}
+
+
+
+/* ==========================================
+   ABOUT PAGE — BEHIND THE LENS
+========================================== */
+
+body.about-page {
+
+  --ap-gold: #c9a675;
+  --ap-cream: #eee9df;
+  --ap-muted: #bcbdbb;
+
+  margin: 0;
+  padding: 0;
+
+  background: linear-gradient(
+    145deg,
+    #252727 0%,
+    #19262f 45%,
+    #111a20 100%
+  );
+
+  color: var(--ap-cream);
+  font-family: Georgia, "Times New Roman", serif;
+
+}
+
+.about-page * {
+  box-sizing: border-box;
+}
+
+.about-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3 {
+  font-weight: 400;
+  text-transform: none;
+}
+
+.about-page .ap-main {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.about-page .ap-main section {
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.ap-navigation {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  width: 100%;
+  padding: 25px 5%;
+
+}
+
+.ap-navigation .ap-home-link {
+
+  color: var(--ap-gold);
+  font-size: 0.95rem;
+
+  transition: color 0.3s ease;
+
+}
+
+.ap-navigation .ap-home-link:hover {
+  color: #ffffff;
+}
+
+
+/* ==========================================
+   PAGE HEADING
+========================================== */
+
+.about-page .ap-heading {
+
+  padding: 60px 20px 50px;
+
+  animation: ap-fade-up 1s ease both;
+
+}
+
+.ap-heading h1 {
+
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  letter-spacing: -1px;
+  line-height: 1.1;
+
+  margin: 0 0 20px;
+
+}
+
+.ap-heading p {
+
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--ap-gold);
+
+  margin: 0;
+
+}
+
+
+/* ==========================================
+   ABOUT ME — ASYMMETRICAL PHOTO COLLAGE
+========================================== */
+
+.about-page .ap-collage-section {
+
+  max-width: 1250px;
+
+  padding: 15px 30px 50px;
+
+}
+
+
+/* MAIN COLLAGE */
+
+.about-page .ap-photo-collage {
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 1fr)
+    minmax(0, 1.1fr);
+
+  grid-template-rows: minmax(0, 1fr);
+
+  width: 100%;
+
+  height: clamp(380px, 60vh, 550px);
+
+  gap: 8px;
+
+  margin: 0 auto;
+
+}
+
+
+/* BOTH SIDE COLUMNS */
+
+.about-page .ap-side-column {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+
+  gap: 8px;
+
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+
+}
+
+
+/* LEFT SIDE */
+
+.about-page .ap-left {
+
+  grid-column: 1;
+  grid-row: 1;
+
+}
+
+/* First image occupies the entire upper row */
+
+.about-page .ap-left a:first-child {
+
+  grid-column: 1 / -1;
+
+}
+
+
+/* RIGHT SIDE */
+
+.about-page .ap-right {
+
+  grid-column: 3;
+  grid-row: 1;
+
+}
+
+
+/* INDIVIDUAL PHOTOGRAPHS */
+
+.about-page .ap-photo-collage a {
+
+  display: block;
+
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  aspect-ratio: auto;
+
+  overflow: hidden;
+
+  border: none;
+
+  border-radius: 0;
+
+  cursor: zoom-in;
+
+}
+
+.about-page .ap-photo-collage img {
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: center;
+
+  transition: transform 0.7s ease;
+
+}
+
+
+/* CENTRAL PORTRAIT */
+
+.about-page .ap-center-portrait {
+
+  display: block;
+
+  grid-column: 2;
+  grid-row: 1;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: none;
+
+  min-height: 0;
+
+  margin: 0;
+
+}
+
+.about-page .ap-center-portrait a {
+
+  width: 100%;
+  height: 100%;
+
+  border: none;
+
+}
+
+.about-page .ap-center-portrait img {
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: center;
+
+}
+
+
+/* SUBTLE HOVER ANIMATION */
+
+.about-page .ap-photo-collage a:hover img {
+
+  transform: scale(1.05);
+
+}
+
+
+/* COLLAGE CAPTION */
+
+.about-page .ap-collage-caption {
+
+  margin: 25px 0 0;
+
+  color: var(--ap-muted);
+
+  font-size: 0.95rem;
+
+  font-style: italic;
+
+  line-height: 1.6;
+
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+  .about-page .ap-collage-section {
+
+    padding: 15px 20px 40px;
+
+  }
+
+  .about-page .ap-photo-collage {
+
+    height: 400px;
+
+    gap: 5px;
+
+  }
+
+  .about-page .ap-side-column {
+
+    gap: 5px;
+
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE — COMPACT EIGHT-PHOTO MOSAIC
+========================================== */
+
+@media (max-width: 650px) {
+
+  .about-page .ap-collage-section {
+
+    padding: 10px 12px 35px;
+
+  }
+
+  .about-page .ap-photo-collage {
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    grid-template-rows:
+      repeat(3, clamp(85px, 25vw, 140px));
+
+    height: auto;
+
+    gap: 4px;
+
+  }
+
+  .about-page .ap-side-column {
+
+    display: contents;
+
+  }
+
+
+  /* Main portrait stays in the center */
+
+  .about-page .ap-center-portrait {
+
+    grid-column: 2 / 4;
+    grid-row: 1 / 3;
+
+  }
+
+
+  /* LEFT IMAGES */
+
+  .about-page .ap-left a:nth-child(1) {
+
+    grid-column: 1;
+    grid-row: 1;
+
+  }
+
+  .about-page .ap-left a:nth-child(2) {
+
+    grid-column: 1;
+    grid-row: 2;
+
+  }
+
+  .about-page .ap-left a:nth-child(3) {
+
+    grid-column: 1;
+    grid-row: 3;
+
+  }
+
+
+  /* RIGHT IMAGES */
+
+  .about-page .ap-right a:nth-child(1) {
+
+    grid-column: 4;
+    grid-row: 1;
+
+  }
+
+  .about-page .ap-right a:nth-child(2) {
+
+    grid-column: 4;
+    grid-row: 2;
+
+  }
+
+  .about-page .ap-right a:nth-child(3) {
+
+    grid-column: 2 / 4;
+    grid-row: 3;
+
+  }
+
+  .about-page .ap-right a:nth-child(4) {
+
+    grid-column: 4;
+    grid-row: 3;
+
+  }
+
+  .about-page .ap-collage-caption {
+
+    font-size: 0.85rem;
+
+  }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .about-page .ap-photo-collage img {
+
+    transition: none;
+
+  }
+
+  .about-page .ap-photo-collage a:hover img {
+
+    transform: none;
+
+  }
+
+}
+
+
+/* ==========================================
+   BIOGRAPHY
+========================================== */
+
+.about-page .ap-biography {
+
+  max-width: 850px;
+
+  padding: 75px 35px 90px;
+
+  border-top: 1px solid #ffffff20;
+
+}
+
+.ap-biography h2 {
+
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+
+  margin: 0 0 30px;
+
+}
+
+.ap-biography p {
+
+  font-size: 1.15rem;
+  line-height: 1.95;
+
+  color: var(--ap-muted);
+
+  margin: 0 0 24px;
+
+}
+
+.ap-biography .ap-intro-line {
+
+  color: var(--ap-gold);
+
+  font-size: 1.3rem;
+  font-style: italic;
+
+}
+
+.ap-gold-line {
+
+  width: 60px;
+  height: 1px;
+
+  background: var(--ap-gold);
+
+  margin: 35px auto;
+
+}
+
+.ap-biography .ap-signature {
+
+  font-size: 1.6rem;
+  font-style: italic;
+
+  color: var(--ap-gold);
+
+  margin-top: 40px;
+
+}
+
+
+/* ==========================================
+   CAMERA EQUIPMENT
+========================================== */
+
+.about-page .ap-camera-gear {
+
+  max-width: 1150px;
+
+  padding: 80px 40px;
+
+  border-top: 1px solid #ffffff20;
+
+}
+
+.ap-camera-gear h2,
+.ap-connect h2 {
+
+  font-size: clamp(2rem, 4vw, 3.2rem);
+
+  margin: 0 0 30px;
+
+}
+
+.ap-equipment-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 25px;
+
+  margin-top: 50px;
+
+}
+
+.ap-equipment-item {
+
+  padding: 25px 12px;
+
+  border-top: 1px solid #c9a67566;
+
+}
+
+.ap-equipment-item span {
+
+  color: var(--ap-muted);
+
+  text-transform: uppercase;
+
+  font-size: 0.7rem;
+
+  letter-spacing: 2px;
+
+}
+
+.ap-equipment-item h3 {
+
+  color: var(--ap-gold);
+
+  font-size: 1.4rem;
+
+  margin: 18px 0 0;
+
+}
+
+.ap-gear-caption {
+
+  font-style: italic;
+
+  color: var(--ap-muted);
+
+  margin-top: 35px;
+
+}
+
+
+/* ==========================================
+   CONTACT AND SOCIAL MEDIA
+========================================== */
+
+.about-page .ap-connect {
+
+  max-width: 1150px;
+
+  padding: 80px 25px;
+
+  border-top: 1px solid #ffffff20;
+
+}
+
+.ap-connect p {
+
+  color: var(--ap-muted);
+
+  font-size: 1.1rem;
+
+  line-height: 1.8;
+
+}
+
+.ap-connect .ap-contact-email {
+
+  display: inline-block;
+
+  color: var(--ap-gold);
+
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+
+  overflow-wrap: anywhere;
+
+  margin: 25px 0;
+
+  padding-bottom: 8px;
+
+  border-bottom: 1px solid var(--ap-gold);
+
+  transition: color 0.3s ease;
+
+}
+
+.ap-contact-email:hover {
+
+  color: #ffffff;
+
+}
+
+.ap-social-links {
+
+  display: flex;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 35px;
+
+  margin: 25px 0 45px;
+
+}
+
+.ap-social-links a {
+
+  color: var(--ap-muted);
+
+  transition: color 0.3s ease;
+
+}
+
+.ap-social-links a:hover {
+
+  color: var(--ap-gold);
+
+}
+
+.ap-connect .ap-location {
+
+  font-size: 0.85rem;
+
+  letter-spacing: 1px;
+
+}
+
+
+/* ==========================================
+   FULL-SCREEN PHOTO VIEWER
+========================================== */
+
+.ap-photo-viewer {
+
+  position: fixed;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  margin: 0;
+  padding: 25px;
+
+  border: none;
+
+  background: #080808f5;
+
+  overflow: hidden;
+
+}
+
+.ap-photo-viewer[open] {
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+}
+
+.ap-photo-viewer::backdrop {
+
+  background: #000000;
+
+}
+
+.ap-photo-viewer img {
+
+  display: block;
+
+  width: auto;
+  height: auto;
+
+  max-width: 92vw;
+  max-height: 85vh;
+
+  object-fit: contain;
+
+}
+
+.ap-viewer-close {
+
+  position: absolute;
+
+  top: 10px;
+  right: 25px;
+
+  color: #ffffff;
+
+  background: transparent;
+
+  border: none;
+
+  font-size: 3rem;
+
+  cursor: pointer;
+
+  z-index: 2;
+
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.ap-page-footer {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 40px 20px;
+
+  border-top: 1px solid #ffffff20;
+
+}
+
+.ap-page-footer p {
+
+  color: var(--ap-muted);
+
+  font-size: 0.8rem;
+
+  margin: 0;
+
+}
+
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes ap-fade-up {
+
+  from {
+
+    opacity: 0;
+    transform: translateY(25px);
+
+  }
+
+  to {
+
+    opacity: 1;
+    transform: translateY(0);
+
+  }
+
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 900px) {
+
+  .about-page .ap-collage-section {
+
+    padding: 20px 25px 50px;
+
+  }
+
+  .ap-photo-collage,
+  .ap-side-column {
+
+    gap: 10px;
+
+  }
+
+  .ap-equipment-grid {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 650px) {
+
+  .ap-navigation {
+
+    padding: 20px 15px;
+
+  }
+
+  .ap-navigation .ap-home-link {
+
+    font-size: 0.8rem;
+
+  }
+
+  .about-page .ap-heading {
+
+    padding: 35px 15px;
+
+  }
+
+  .about-page .ap-collage-section {
+
+    padding: 15px 15px 45px;
+
+  }
+
+  .ap-photo-collage {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+  }
+
+  .ap-center-portrait {
+
+    grid-column: 1 / -1;
+
+    grid-row: 1;
+
+    max-width: 340px;
+
+    width: 100%;
+
+    margin: 0 auto 15px;
+
+  }
+
+  .ap-center-portrait img {
+
+    height: auto;
+
+  }
+
+  .ap-side-column a {
+
+    aspect-ratio: 3 / 4;
+
+  }
+
+  .ap-photo-collage a {
+
+    border-width: 3px;
+
+  }
+
+  .about-page .ap-biography {
+
+    padding: 50px 25px;
+
+  }
+
+  .ap-biography p {
+
+    font-size: 1rem;
+
+    line-height: 1.85;
+
+  }
+
+  .about-page .ap-camera-gear {
+
+    padding: 50px 20px;
+
+  }
+
+  .ap-equipment-grid {
+
+    gap: 15px;
+
+  }
+
+  .ap-equipment-item h3 {
+
+    font-size: 1.1rem;
+
+  }
+
+  .about-page .ap-connect {
+
+    padding: 50px 15px;
+
+  }
+
+  .ap-social-links {
+
+    gap: 20px;
+
+  }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ap-heading,
+  .ap-photo-collage a {
+
+    animation: none;
+
+  }
+
+  .ap-photo-collage img {
+
+    transition: none;
+
+  }
+
+  .ap-photo-collage a:hover img {
+
+    transform: none;
+
+  }
+
+}
