@@ -1,0 +1,1221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Incursion — An experimental photographic collection by nibaRPoudel.">
+
+    <title>Incursion | nibaRPoudel</title>
+
+    <style>
+
+        /* ==================================
+   GLOBAL STYLING
+================================== */
+
+:root {
+    --background: #101419;
+    --text: #eee9df;
+    --gold: #c9ad80;
+    --muted: #b4ada3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: #101419;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+button {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+
+
+
+        /* ==================================
+           HEADER
+        ================================== */
+
+        .incursion-header {
+            position: relative;
+            min-height: 75vh;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            padding: 120px 25px 90px;
+            text-align: center;
+
+            background: radial-gradient(
+                ellipse at top,
+                #2c353d,
+                #171c23 55%,
+                #101419 85%
+            );
+        }
+
+        .back-home {
+            position: absolute;
+            top: 35px;
+            left: 5%;
+
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 15px;
+            letter-spacing: 1px;
+
+            transition: color 0.3s ease;
+        }
+
+        .back-home:hover {
+            color: white;
+        }
+
+        .incursion-label {
+            font-size: 12px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+
+            animation: fadeUp 1s ease both;
+        }
+
+        .incursion-header h1 {
+            font-size: clamp(40px, 10vw, 135px);
+            font-weight: normal;
+            letter-spacing: 0.12em;
+            margin: 25px 0;
+
+            animation: fadeUp 1s ease 0.2s both;
+        }
+
+        .incursion-subtitle {
+            font-size: clamp(20px, 3vw, 32px);
+            font-style: italic;
+            color: #c9bba9;
+
+            margin: 0 0 30px;
+
+            animation: fadeUp 1s ease 0.4s both;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 1px;
+            background: var(--gold);
+            margin: 25px auto;
+        }
+
+        .incursion-description {
+            max-width: 680px;
+            font-size: 19px;
+            line-height: 1.9;
+            color: #d4cfc7;
+
+            animation: fadeUp 1s ease 0.6s both;
+        }
+
+        .scroll-link {
+            display: inline-block;
+            margin-top: 40px;
+
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .scroll-arrow {
+            display: block;
+            font-size: 28px;
+            margin-top: 15px;
+
+            animation: floatArrow 2s ease-in-out infinite;
+        }
+
+
+        /* ==================================
+           FEATURED PHOTOGRAPH
+        ================================== */
+
+        .incursion-feature {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 20px 25px 50px;
+            text-align: center;
+        }
+
+        .incursion-feature img {
+            display: block;
+            width: 100%;
+            height: auto;
+
+            box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+        }
+
+        .feature-caption {
+            margin: 30px auto;
+            font-size: 19px;
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+
+        /* ==================================
+           GALLERY SECTION
+        ================================== */
+
+        .incursion-gallery-section {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 90px 6% 120px;
+        }
+
+        .gallery-heading {
+            text-align: center;
+            font-weight: normal;
+
+            font-size: clamp(22px, 4vw, 36px);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .gallery-instruction {
+            text-align: center;
+            font-size: 16px;
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--muted);
+
+            margin-bottom: 65px;
+        }
+
+        .incursion-gallery {
+            display: grid;
+
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+
+            gap: 55px 25px;
+        }
+
+        .incursion-card {
+            grid-column: span 2;
+            min-width: 0;
+            text-align: center;
+        }
+
+        /* Center the last two photographs */
+
+        .incursion-card:nth-last-child(2) {
+            grid-column: 2 / span 2;
+        }
+
+        .incursion-card:last-child {
+            grid-column: 4 / span 2;
+        }
+
+
+        /* ==================================
+           PHOTOGRAPHS
+        ================================== */
+
+        .incursion-image {
+            position: relative;
+            display: block;
+
+            width: 100%;
+            aspect-ratio: 4 / 5;
+
+            background: #090c10;
+
+            padding: 0;
+            border: none;
+            overflow: hidden;
+
+            cursor: pointer;
+        }
+
+        .incursion-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+
+            transition:
+                transform 0.65s ease,
+                filter 0.65s ease;
+        }
+
+        .incursion-image:hover img {
+            transform: scale(1.04);
+            filter: brightness(0.7);
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            gap: 15px;
+
+            color: white;
+            opacity: 0;
+
+            transition: opacity 0.4s ease;
+        }
+
+        .image-overlay span {
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .image-overlay .expand-icon {
+            font-size: 32px;
+        }
+
+        .incursion-image:hover .image-overlay,
+        .incursion-image:focus-visible .image-overlay {
+            opacity: 1;
+        }
+
+        .frame-number {
+            margin: 20px 0 8px;
+
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--gold);
+        }
+
+        .frame-title {
+            font-size: 23px;
+            font-weight: normal;
+            margin: 14px 0 8px;
+        }
+
+        .frame-description {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+
+        /* ==================================
+           FULLSCREEN LIGHTBOX
+        ================================== */
+
+        .incursion-lightbox {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+
+            max-width: none;
+            max-height: none;
+
+            margin: 0;
+            padding: 25px;
+
+            border: none;
+            background: #080a0d;
+            color: var(--text);
+
+            overflow: hidden;
+        }
+
+        .incursion-lightbox[open] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lightbox-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .lightbox-button {
+            padding: 11px 20px;
+
+            background: transparent;
+            color: var(--text);
+            border: 1px solid #555;
+            border-radius: 3px;
+
+            cursor: pointer;
+
+            font-size: 14px;
+            letter-spacing: 1px;
+
+            transition:
+                background 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease;
+        }
+
+        .lightbox-button:hover {
+            background: var(--gold);
+            color: #101419;
+            border-color: var(--gold);
+        }
+
+        .lightbox-image-container {
+            flex: 1;
+            min-height: 0;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px 0;
+            overflow: hidden;
+        }
+
+        #lightbox-photo {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+
+            object-fit: contain;
+
+            transition: transform 0.8s
+                cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #lightbox-photo.rotated {
+            transform: rotate(180deg);
+        }
+
+        #lightbox-photo.reset-rotation {
+            transition: none;
+        }
+
+        .lightbox-navigation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            gap: 30px;
+        }
+
+        #lightbox-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: normal;
+            margin: 10px 0 20px;
+        }
+
+        #lightbox-counter {
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 3px;
+        }
+
+
+        /* ==================================
+           CLOSING SECTION
+        ================================== */
+
+        .incursion-footer {
+            padding: 100px 25px;
+            text-align: center;
+
+            border-top: 1px solid #30343a;
+
+            background: linear-gradient(
+                #101419,
+                #202a33
+            );
+        }
+
+        .closing-quote {
+            max-width: 900px;
+
+            font-size: clamp(25px, 4vw, 43px);
+            line-height: 1.5;
+            font-weight: normal;
+
+            margin: 0 auto 30px;
+        }
+
+        .closing-credit {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+            font-style: italic;
+
+            margin: 25px 0;
+        }
+
+        .footer-link {
+            display: inline-block;
+            color: var(--gold);
+            text-decoration: none;
+
+            margin-top: 25px;
+            padding-bottom: 7px;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+
+        /* ==================================
+           ANIMATIONS
+        ================================== */
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatArrow {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(7px);
+            }
+        }
+
+        .reveal.pending {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .reveal {
+            opacity: 1;
+            transform: translateY(0);
+
+            transition:
+                opacity 0.9s ease,
+                transform 0.9s ease;
+        }
+
+
+        /* ==================================
+           TABLET
+        ================================== */
+
+        @media (max-width: 900px) {
+
+            .incursion-gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 40px 20px;
+            }
+
+            .incursion-card,
+            .incursion-card:nth-last-child(2),
+            .incursion-card:last-child {
+                grid-column: auto;
+            }
+
+            .incursion-gallery-section {
+                padding: 70px 5%;
+            }
+        }
+
+
+        /* ==================================
+           MOBILE
+        ================================== */
+
+        @media (max-width: 550px) {
+
+            .incursion-header {
+                padding: 115px 20px 65px;
+                min-height: auto;
+            }
+
+            .incursion-header h1 {
+                font-size: clamp(30px, 10vw, 55px);
+                letter-spacing: 3px;
+            }
+
+            .incursion-label {
+                font-size: 10px;
+                letter-spacing: 3px;
+            }
+
+            .incursion-description {
+                font-size: 16px;
+            }
+
+            .incursion-gallery {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .incursion-gallery-section {
+                padding: 65px 20px;
+            }
+
+            .gallery-heading {
+                font-size: 23px;
+                letter-spacing: 2px;
+            }
+
+            .gallery-instruction {
+                font-size: 15px;
+                margin-bottom: 35px;
+            }
+
+            .incursion-lightbox {
+                padding: 15px;
+            }
+
+            .lightbox-button {
+                font-size: 12px;
+                padding: 10px 13px;
+            }
+
+            .lightbox-navigation {
+                gap: 20px;
+            }
+
+            .incursion-footer {
+                padding: 70px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- ==================================
+         ALBUM HEADER
+    =================================== -->
+
+    <header class="incursion-header">
+
+        <a href="index.html" class="back-home">
+            &larr; Back to Home
+        </a>
+
+        <p class="incursion-label">
+            An Experiment in Perspective
+        </p>
+
+        <h1>INCURSION</h1>
+
+        <p class="incursion-subtitle">
+            Somewhere Between Worlds.
+        </p>
+
+        <div class="gold-line"></div>
+
+        <p class="incursion-description">
+            What if the places I've been, the moments
+            I've captured, and the skies I've stood
+            beneath all coexisted within a single frame?
+        </p>
+
+        <p class="incursion-description">
+            Different places. Different days.
+            One impossible reality.
+        </p>
+
+        <a href="#collection" class="scroll-link">
+            Explore the Alternate Reality
+
+            <span class="scroll-arrow">
+                &darr;
+            </span>
+        </a>
+
+    </header>
+
+
+    <main>
+
+
+        <!-- ==================================
+             PHOTO GALLERY
+        =================================== -->
+
+        <section
+            class="incursion-gallery-section"
+            id="collection"
+        >
+
+            <h2 class="gallery-heading reveal">
+                Eight Impossible Realities
+            </h2>
+
+            <p class="gallery-instruction reveal">
+                Select a photograph.
+                Turn it upside down.
+                Discover another perspective.
+            </p>
+
+            <div
+                class="incursion-gallery"
+                id="incursion-gallery"
+            ></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================================
+         FULLSCREEN IMAGE VIEWER
+    =================================== -->
+
+    <dialog
+        class="incursion-lightbox"
+        id="incursion-lightbox"
+        aria-label="Incursion photograph viewer"
+    >
+
+        <div class="lightbox-toolbar">
+
+            <button
+                class="lightbox-button"
+                id="rotate-button"
+                type="button"
+                aria-pressed="false"
+            >
+                &#8635; Rotate 180°
+            </button>
+
+            <button
+                class="lightbox-button"
+                id="close-button"
+                type="button"
+            >
+                Close &times;
+            </button>
+
+        </div>
+
+        <div class="lightbox-image-container">
+
+            <img id="lightbox-photo" alt="">
+
+        </div>
+
+        <h2 id="lightbox-title"></h2>
+
+        <div class="lightbox-navigation">
+
+            <button
+                class="lightbox-button"
+                id="previous-button"
+                type="button"
+                aria-label="Previous photograph"
+            >
+                &larr;
+            </button>
+
+            <span
+                id="lightbox-counter"
+                aria-live="polite"
+            ></span>
+
+            <button
+                class="lightbox-button"
+                id="next-button"
+                type="button"
+                aria-label="Next photograph"
+            >
+                &rarr;
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ==================================
+         CLOSING SECTION
+    =================================== -->
+
+    <footer class="incursion-footer">
+
+        <h2 class="closing-quote reveal">
+            Perhaps reality is only a matter
+            of perspective.
+        </h2>
+
+        <div class="gold-line"></div>
+
+        <p class="closing-credit">
+            Eight photographic composites created
+            from my original photographs.
+        </p>
+
+        <p class="closing-credit">
+            Photographed &amp; composed by nibaRPoudel.
+        </p>
+
+        <a href="index.html" class="footer-link">
+            &larr; Explore More Photography
+        </a>
+
+    </footer>
+
+
+    <script>
+
+        /* ==================================
+           PHOTO DATA
+        ================================== */
+
+        const photoDirectory = "photos/incursion/";
+
+        const photos = [
+
+            {
+                file: "Incursion_1.png",
+                title: "",
+                description: ""
+            },
+
+            {
+                file: "Incursion_2.png",
+                title: "",
+                description: ""
+            },
+
+            {
+                file: "Incursion_3.jpeg",
+                title: "",
+                description: ""
+            },
+
+            {
+                file: "Incursion_4.jpeg",
+                title: "",
+                description: ""
+            },
+
+            {
+                file: "Incursion_5.png",
+                title: "",
+                description: ""
+            },
+
+            {
+                file: "Incursion_6.jpeg",
+                title: "",
+                description: ""
+            },
+
+            {
+                file: "Incursion_7.jpeg",
+                title: "",
+                description: ""
+            },
+
+            {
+                file: "Incursion_8.png",
+                title: "",
+                description: ""
+            }
+
+        ];
+
+
+        /* ==================================
+           ELEMENTS
+        ================================== */
+
+        const gallery =
+            document.getElementById("incursion-gallery");
+
+        const lightbox =
+            document.getElementById("incursion-lightbox");
+
+        const lightboxPhoto =
+            document.getElementById("lightbox-photo");
+
+        const lightboxTitle =
+            document.getElementById("lightbox-title");
+
+        const lightboxCounter =
+            document.getElementById("lightbox-counter");
+
+        const rotateButton =
+            document.getElementById("rotate-button");
+
+
+        let currentIndex = 0;
+        let isRotated = false;
+        let lastFocusedElement = null;
+        let previousOverflow = "";
+
+
+        /* ==================================
+           GENERATE PHOTO GALLERY
+        ================================== */
+
+        photos.forEach((photo, index) => {
+
+            const frameNumber =
+                String(index + 1).padStart(2, "0");
+
+            const totalFrames =
+                String(photos.length).padStart(2, "0");
+
+            const card = document.createElement("article");
+
+            card.className = "incursion-card reveal";
+
+            card.innerHTML = `
+                <button
+                    class="incursion-image"
+                    type="button"
+                    aria-label="View photograph ${frameNumber}"
+                >
+
+                    <img
+                        src="${photoDirectory}${photo.file}"
+                        alt=""
+                        loading="lazy"
+                    >
+
+                    <div class="image-overlay">
+
+                        <div class="expand-icon">
+                            &#10530;
+                        </div>
+
+                        <span>VIEW PHOTOGRAPH</span>
+
+                    </div>
+
+                </button>
+
+                <div class="frame-number">
+                    FRAME ${frameNumber} / ${totalFrames}
+                </div>
+            `;
+
+            card.querySelector("img").alt =
+                photo.title || `Incursion frame ${frameNumber}`;
+
+            if (photo.title) {
+
+                const heading = document.createElement("h3");
+
+                heading.className = "frame-title";
+
+                heading.textContent = photo.title;
+
+                card.appendChild(heading);
+            }
+
+            if (photo.description) {
+
+                const description =
+                    document.createElement("p");
+
+                description.className = "frame-description";
+
+                description.textContent = photo.description;
+
+                card.appendChild(description);
+            }
+
+            card.querySelector("button")
+                .addEventListener("click", () => {
+
+                    openPhoto(index);
+
+                });
+
+            gallery.appendChild(card);
+
+        });
+
+
+        /* ==================================
+           UPDATE FULLSCREEN PHOTOGRAPH
+        ================================== */
+
+        function updatePhoto() {
+
+            const photo = photos[currentIndex];
+
+            isRotated = false;
+
+            lightboxPhoto.classList.add("reset-rotation");
+            lightboxPhoto.classList.remove("rotated");
+
+            rotateButton.setAttribute("aria-pressed", "false");
+
+            lightboxPhoto.src =
+                photoDirectory + photo.file;
+
+            lightboxPhoto.alt =
+                photo.title || `Incursion frame ${currentIndex + 1}`;
+
+            lightboxTitle.textContent =
+                photo.title || "Incursion";
+
+            lightboxCounter.textContent =
+                `${currentIndex + 1} / ${photos.length}`;
+
+            requestAnimationFrame(() => {
+
+                lightboxPhoto.classList.remove("reset-rotation");
+
+            });
+
+        }
+
+
+        /* ==================================
+           OPEN FULLSCREEN VIEWER
+        ================================== */
+
+        function openPhoto(index) {
+
+            lastFocusedElement = document.activeElement;
+
+            previousOverflow = document.body.style.overflow;
+
+            currentIndex = index;
+
+            updatePhoto();
+
+            lightbox.showModal();
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        /* ==================================
+           ROTATE 180 DEGREES
+        ================================== */
+
+        function rotatePhoto() {
+
+            isRotated = !isRotated;
+
+            lightboxPhoto.classList.toggle(
+                "rotated",
+                isRotated
+            );
+
+            rotateButton.setAttribute(
+                "aria-pressed",
+                String(isRotated)
+            );
+
+        }
+
+
+        /* ==================================
+           PHOTO NAVIGATION
+        ================================== */
+
+        function nextPhoto() {
+
+            currentIndex =
+                (currentIndex + 1) % photos.length;
+
+            updatePhoto();
+
+        }
+
+        function previousPhoto() {
+
+            currentIndex =
+                (currentIndex - 1 + photos.length)
+                % photos.length;
+
+            updatePhoto();
+
+        }
+
+
+        /* ==================================
+           BUTTON CONTROLS
+        ================================== */
+
+        rotateButton.addEventListener(
+            "click",
+            rotatePhoto
+        );
+
+        document.getElementById("close-button")
+            .addEventListener("click", () => {
+
+                lightbox.close();
+
+            });
+
+        document.getElementById("next-button")
+            .addEventListener("click", nextPhoto);
+
+        document.getElementById("previous-button")
+            .addEventListener("click", previousPhoto);
+
+
+        /* ==================================
+           CLOSE VIEWER
+        ================================== */
+
+        lightbox.addEventListener("close", () => {
+
+            document.body.style.overflow = previousOverflow;
+
+            if (lastFocusedElement) {
+                lastFocusedElement.focus();
+            }
+
+        });
+
+
+        /* ==================================
+           KEYBOARD SHORTCUTS
+        ================================== */
+
+        document.addEventListener("keydown", (event) => {
+
+            if (!lightbox.open) return;
+
+            if (event.key === "ArrowRight") {
+
+                event.preventDefault();
+
+                nextPhoto();
+
+            }
+
+            if (event.key === "ArrowLeft") {
+
+                event.preventDefault();
+
+                previousPhoto();
+
+            }
+
+            if (event.key.toLowerCase() === "r") {
+
+                rotatePhoto();
+
+            }
+
+        });
+
+
+        /* ==================================
+           SCROLL REVEAL ANIMATION
+        ================================== */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+        const reducedMotion =
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+        if ("IntersectionObserver" in window && !reducedMotion) {
+
+            const revealObserver =
+                new IntersectionObserver((entries) => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.remove("pending");
+
+                            revealObserver.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                }, {
+                    threshold: 0.12
+                });
+
+            revealElements.forEach(element => {
+
+                element.classList.add("pending");
+
+                revealObserver.observe(element);
+
+            });
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

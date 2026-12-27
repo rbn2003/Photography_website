@@ -2009,27 +2009,126 @@ body.about-page {
 }
 
 
-/* ACCESSIBILITY */
+/* ==================================
+   ALBUM COVER STYLING
+================================== */
+
+.featured-grid-four img {
+    display: block;
+
+    width: 100%;
+    max-width: 460px;
+
+    height: auto;
+    aspect-ratio: 4 / 5;
+
+    object-fit: contain;
+    /* object-position: center; */ I
+
+    margin: 30px auto;
+
+    transition:
+        transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        filter 0.7s ease,
+        box-shadow 0.7s ease;
+
+    transform: scale(1);
+    cursor: pointer;
+}
+
+
+/* Smooth album hover animation */
+
+@media (hover: hover) {
+
+    .featured-grid-four img:hover {
+
+        transform: scale(1.045);
+
+        filter: brightness(1.05);
+
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+
+    }
+
+}
+
+
+/* Mobile album covers */
+
+@media (max-width: 600px) {
+
+    .featured-grid-four img {
+        max-width: 380px;
+    }
+
+}
+
+
+/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .ap-heading,
-  .ap-photo-collage a {
+    .featured-grid-four img {
+        transition: none;
+    }
 
-    animation: none;
+    .featured-grid-four img:hover {
+        transform: none;
+    }
 
-  }
+}
 
-  .ap-photo-collage img {
+/* ==================================
+   FEATURED COLLECTIONS - 2x2 GRID
+================================== */
 
-    transition: none;
+.featured-grid-four {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
-  }
+    gap: 65px 45px;
 
-  .ap-photo-collage a:hover img {
+    width: 90%;
+    max-width: 1150px;
 
-    transform: none;
+    margin: 0 auto;
+    align-items: start;
+}
 
-  }
+.featured-grid-four > * {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    grid-column: auto;
+}
+
+.featured-grid-four img {
+    display: block;
+
+    width: 100%;
+    max-width: 460px;
+
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+
+    margin: 30px auto;
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .featured-grid-four {
+        grid-template-columns: 1fr;
+        width: 90%;
+        gap: 50px;
+    }
+
+    .featured-grid-four img {
+        max-width: 380px;
+    }
 
 }
